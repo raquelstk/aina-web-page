@@ -1,0 +1,12 @@
+# Unificar la web en una sola dirección: https://ainabarca.com
+# Cualquier otra (www, http o los subdominios kaii.co del hosting)
+# redirige aquí de forma permanente (301), conservando la ruta y ?lang=.
+
+RewriteEngine On
+
+# No tocar las comprobaciones del certificado SSL.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^ainabarca\.com$ [NC]
+RewriteRule ^ https://ainabarca.com%{REQUEST_URI} [L,R=301]
