@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- La fecha de lastmod se pone sola al preparar la web (scripts/prerender.mjs). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ainabarca.com/</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ainabarca.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ainabarca.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://ainabarca.com/?lang=ca" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ainabarca.com/" />
   </url>
   <url>
     <loc>https://ainabarca.com/?lang=en</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ainabarca.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ainabarca.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://ainabarca.com/?lang=ca" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ainabarca.com/" />
   </url>
   <url>
     <loc>https://ainabarca.com/?lang=ca</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ainabarca.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ainabarca.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://ainabarca.com/?lang=ca" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ainabarca.com/" />
   </url>
 </urlset>

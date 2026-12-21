@@ -115,12 +115,9 @@ export function Hero() {
 				ref={textRef}
 				className="hero-title-layer absolute inset-x-0 top-[27%] z-10 flex justify-center px-3 will-change-transform md:top-[22%] lg:top-[20%]"
 			>
-				<p
-					aria-hidden="true"
-					className="hero-title whitespace-nowrap text-center font-sans font-extrabold leading-none tracking-normal text-secondary select-none"
-				>
+				<h1 className="hero-title whitespace-nowrap text-center font-sans font-extrabold leading-none tracking-normal text-secondary select-none">
 					{heroConfig.backgroundText}
-				</p>
+				</h1>
 			</div>
 
 			{/* Layer 4: Hero Model Image (Cutout) */}

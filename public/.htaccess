@@ -10,3 +10,11 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^ainabarca\.com$ [NC]
 RewriteRule ^ https://ainabarca.com%{REQUEST_URI} [L,R=301]
+
+# Versiones en inglés y catalán: ?lang=en y ?lang=ca reciben su propio HTML
+# (ya escrito en su idioma; lo genera scripts/prerender.mjs).
+# La dirección que ve el visitante no cambia.
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(index\.html)?$ index-en.html [L]
+RewriteCond %{QUERY_STRING} (^|&)lang=ca(&|$) [NC]
+RewriteRule ^(index\.html)?$ index-ca.html [L]

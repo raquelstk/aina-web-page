@@ -53,8 +53,17 @@ function getInitialLocale(): Locale {
   return normalizeLocale(window.navigator.languages?.[0] || window.navigator.language);
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+export function I18nProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  /** Solo para generar el HTML de cada idioma al preparar la web. */
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(
+    () => initialLocale ?? getInitialLocale(),
+  );
 
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
