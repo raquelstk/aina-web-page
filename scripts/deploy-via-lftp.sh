@@ -43,25 +43,13 @@ if [[ ! -d "$DEPLOY_LOCAL_DIR" ]]; then
   exit 1
 fi
 
-case "$DEPLOY_PROTOCOL" in
-  ftp)
-    ssl_allow=false
-    ssl_force=false
-    ssl_protect=false
-    ;;
-  ftps)
-    # cPanel exposes explicit FTPS: connect over FTP and upgrade with AUTH TLS.
-    ssl_allow=true
-    ssl_force=true
-    ssl_protect=true
-    ;;
-  *)
-    echo "Unsupported protocol: $DEPLOY_PROTOCOL. Use ftp or ftps." >&2
-    exit 1
-    ;;
-esac
+if [[ "$DEPLOY_PROTOCOL" != ftps ]]; then
+  echo "Unsupported deployment protocol. Explicit FTPS is required." >&2
+  exit 1
+fi
 
 normalized_remote_dir="${DEPLOY_REMOTE_DIR%/}/"
+# Explicit FTPS connects on the FTP port and requires an AUTH TLS upgrade.
 connect_url="ftp://${DEPLOY_HOST}:${DEPLOY_PORT}"
 
 # The password is passed through lftp's environment support so it is not printed.
@@ -72,10 +60,14 @@ lftp --env-password -u "$DEPLOY_USERNAME" "$connect_url" -e "
   set net:max-retries 2
   set net:reconnect-interval-base 5
   set ftp:passive-mode true
-  set ftp:ssl-allow $ssl_allow
-  set ftp:ssl-force $ssl_force
-  set ftp:ssl-protect-data $ssl_protect
+  set ftp:ssl-allow yes
+  set ftp:ssl-force yes
+  set ftp:ssl-auth TLS
+  set ftp:ssl-protect-data yes
+  set ftp:ssl-protect-list yes
+  set ftp:ssl-use-ccc no
   set ssl:verify-certificate yes
+  set ssl:check-hostname yes
   cd $normalized_remote_dir
   mirror --reverse --delete --verbose \
     --exclude-glob .ftpquota \
@@ -85,4 +77,4 @@ lftp --env-password -u "$DEPLOY_USERNAME" "$connect_url" -e "
   bye
 "
 
-echo "Production deployment completed successfully."
+echo "Production deployment completed successfully over explicit FTPS."

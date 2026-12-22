@@ -16,10 +16,12 @@ El workflow de producción está en `.github/workflows/deploy-production.yml`. L
 | `PROD_FTP_USERNAME` | Usuario FTP limitado al directorio de la web |
 | `PROD_FTP_PASSWORD` | Contraseña del usuario FTP |
 | `PROD_FTP_PORT` | Puerto del servicio, normalmente `21` para FTP/FTPS |
-| `PROD_FTP_PROTOCOL` | `ftps` recomendado, o `ftp` si el hosting no admite FTPS |
+| `PROD_FTP_PROTOCOL` | `ftps` obligatorio (FTP sobre TLS explícito) |
 | `PROD_FTP_SERVER_DIR` | Directorio remoto exacto que contiene la web, por ejemplo `/httpdocs/` |
 
 No se deben guardar credenciales en archivos del repositorio.
+
+El script exige FTPS explícito con verificación del certificado del servidor y cifrado de las conexiones de control y datos. Si el servidor no admite TLS o el certificado no es válido, el despliegue falla.
 
 ## Primera publicación
 
